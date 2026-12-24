@@ -1,2 +1,360 @@
-[InternetShortcut]
-URL=https://github.com/nightholder16/NightTeam/blob/main/index.html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вступить в команду</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #f3ede2;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #141414;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 15px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 520px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* --- УЗОР НАД NIGHT --- */
+        .ornament {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            margin-bottom: 8px;
+            gap: 12px;
+            opacity: 0.85;
+        }
+
+        .ornament-line {
+            height: 2px;
+            flex: 1;
+            max-width: 140px;
+            background: linear-gradient(90deg, transparent, #9e0b0f, transparent);
+        }
+
+        .ornament-diamond {
+            width: 10px;
+            height: 10px;
+            background-color: #9e0b0f;
+            transform: rotate(45deg);
+            box-shadow: 0 0 8px rgba(158, 11, 15, 0.6);
+        }
+
+        .ornament-diamond.small {
+            width: 6px;
+            height: 6px;
+            opacity: 0.6;
+        }
+
+        /* --- ЛОГОТИП NIGHT TEAM --- */
+        .logo-wrapper {
+            text-align: center;
+            margin-bottom: 12px;
+            position: relative;
+        }
+
+        .logo-night {
+            font-family: Impact, 'Arial Black', sans-serif;
+            font-size: 64px;
+            letter-spacing: 3px;
+            color: #9e0b0f;
+            text-transform: uppercase;
+            line-height: 0.9;
+            /* Эффект потекшей/объемной крови как на скрине */
+            text-shadow: 
+                0px 4px 0px #5c0406,
+                0px 8px 15px rgba(158, 11, 15, 0.4);
+            position: relative;
+        }
+
+        .logo-team {
+            font-family: Impact, 'Arial Black', sans-serif;
+            font-size: 32px;
+            letter-spacing: 6px;
+            color: #7a080b;
+            text-transform: uppercase;
+            margin-top: 4px;
+            text-shadow: 0px 2px 0px #4a0305, 0px 4px 10px rgba(158, 11, 15, 0.3);
+        }
+
+        /* --- ПЛАШКА ТОП ВОРКЕРЫ --- */
+        .badge {
+            background: linear-gradient(180deg, #b80d12 0%, #7d070a 100%);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            padding: 7px 22px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            box-shadow: 0 4px 12px rgba(158, 11, 15, 0.35);
+            margin-bottom: 28px;
+        }
+
+        /* --- ТЕКСТ ПРОЦЕНТОВ --- */
+        .top-info {
+            width: 100%;
+            font-size: 20px;
+            font-weight: 800;
+            line-height: 1.3;
+            margin-bottom: 22px;
+            color: #141414;
+        }
+
+        /* --- КНОПКИ --- */
+        .btn {
+            display: block;
+            width: 100%;
+            background: linear-gradient(180deg, #b50e13 0%, #85070b 100%);
+            color: #ffffff;
+            text-decoration: none;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            padding: 20px 20px;
+            border-radius: 40px;
+            box-shadow: 0 10px 25px rgba(158, 11, 15, 0.4);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            margin-bottom: 25px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 30px rgba(158, 11, 15, 0.55);
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        /* --- БЛОК ПРОЦЕНТЫ (БЫВШИЕ УСЛОВИЯ) --- */
+        .percent-section {
+            width: 100%;
+            margin-bottom: 25px;
+        }
+
+        .divider-top {
+            width: 100%;
+            height: 1px;
+            background-color: #ded6c8;
+            position: relative;
+            margin-bottom: 14px;
+        }
+
+        .divider-top::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: -1px;
+            width: 35px;
+            height: 3px;
+            background-color: #9e0b0f;
+        }
+
+        .section-label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #555;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .section-label::before {
+            content: '';
+            display: inline-block;
+            width: 14px;
+            height: 2px;
+            background-color: #9e0b0f;
+        }
+
+        .stats-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 16px;
+        }
+
+        .stat-left {
+            text-align: left;
+        }
+
+        .stat-right {
+            text-align: right;
+        }
+
+        .stat-num-red {
+            font-family: Impact, 'Arial Black', sans-serif;
+            font-size: 46px;
+            color: #9e0b0f;
+            line-height: 1;
+            letter-spacing: 1px;
+        }
+
+        .stat-num-red span {
+            font-size: 28px;
+        }
+
+        .stat-num-black {
+            font-family: Impact, 'Arial Black', sans-serif;
+            font-size: 46px;
+            color: #141414;
+            line-height: 1;
+            letter-spacing: 1px;
+        }
+
+        .stat-num-black span {
+            font-size: 28px;
+        }
+
+        .stat-sub {
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-top: 6px;
+            color: #333;
+        }
+
+        /* Прогресс-бар */
+        .progress-bar {
+            width: 100%;
+            height: 11px;
+            background-color: #141414;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .progress-fill {
+            width: 80%;
+            height: 100%;
+            background: linear-gradient(90deg, #b50e13, #8a080c);
+            border-radius: 10px 0 0 10px;
+        }
+
+        /* --- СПИСОК ПРЕИМУЩЕСТВ --- */
+        .features-list {
+            width: 100%;
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .features-list li {
+            display: flex;
+            align-items: center;
+            padding: 16px 0;
+            border-bottom: 1px solid #ded6c8;
+            font-size: 17px;
+            font-weight: 800;
+            color: #141414;
+        }
+
+        .features-list li .num {
+            color: #9e0b0f;
+            font-family: Impact, 'Arial Black', sans-serif;
+            font-size: 19px;
+            width: 35px;
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- УЗОР НАД NIGHT -->
+        <div class="ornament">
+            <div class="ornament-line"></div>
+            <div class="ornament-diamond small"></div>
+            <div class="ornament-diamond"></div>
+            <div class="ornament-diamond small"></div>
+            <div class="ornament-line"></div>
+        </div>
+
+        <!-- ЛОГОТИП -->
+        <div class="logo-wrapper">
+            <div class="logo-night">NIGHT</div>
+            <div class="logo-team">TEAM</div>
+        </div>
+
+        <div class="badge">ТОП ВОРКЕРЫ</div>
+
+        <div class="top-info">
+            Воркеру — 80%<br>
+            Команде — 20%
+        </div>
+
+        <!-- КНОПКА В КОМАНДУ (ССЫЛКА МЕНЯЕТСЯ В JS НИЖЕ) -->
+        <a href="#" id="btn-team" class="btn" target="_blank">ВСТУПИТЬ В КОМАНДУ</a>
+
+        <!-- БЛОК ПРОЦЕНТЫ -->
+        <div class="percent-section">
+            <div class="divider-top"></div>
+            <div class="section-label">ПРОЦЕНТЫ</div>
+
+            <div class="stats-row">
+                <div class="stat-left">
+                    <div class="stat-num-red">80<span>%</span></div>
+                    <div class="stat-sub">ВОРКЕРУ</div>
+                </div>
+                <div class="stat-right">
+                    <div class="stat-num-black">20<span>%</span></div>
+                    <div class="stat-sub">КОМАНДЕ</div>
+                </div>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+        </div>
+
+        <!-- СПИСОК -->
+        <ul class="features-list">
+            <li><span class="num">1</span> Моментальные выплаты</li>
+            <li><span class="num">2</span> Хорошие наставники</li>
+            <li><span class="num">3</span> Бесплатный парсер</li>
+            <li><span class="num">4</span> Хороший % выплат</li>
+        </ul>
+
+        <!-- КНОПКА В ЧАТ (ССЫЛКА МЕНЯЕТСЯ В JS НИЖЕ) -->
+        <a href="#" id="btn-chat" class="btn" target="_blank">ВСТУПИТЬ В ЧАТ</a>
+
+    </div>
+
+    <script>
+        // ==========================================
+        // ВСТАВЬ СВОИ ССЫЛКИ СЮДА:
+        // ==========================================
+        
+        const TEAM_LINK = "https://t.me/+Q_1ArfkmxhQ1YzE5"; // Ссылка на твой ТГК
+        const CHAT_LINK = "https://t.me/+a2ojfDZB-BdmZDJh";   // Ссылка на чат
+
+        document.getElementById('btn-team').href = TEAM_LINK;
+        document.getElementById('btn-chat').href = CHAT_LINK;
+    </script>
+</body>
+</html>
